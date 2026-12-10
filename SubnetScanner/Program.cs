@@ -3,7 +3,6 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
-Console.WriteLine("Hello, World!");
 Main();
 
 static void Main()
@@ -54,7 +53,14 @@ static void Main()
     // ホストIPアドレスを列挙
     for (uint address = network + 1; address < broadcast; address++)
     {
-        IPAddress hostAddress = new IPAddress(address);
+        byte[] addressBytes = BitConverter.GetBytes(address);
+
+        if (BitConverter.IsLittleEndian)
+        {
+            Array.Reverse(addressBytes);
+        }
+
+        IPAddress hostAddress = new IPAddress(addressBytes);
         Console.WriteLine(hostAddress);
     }
 }
